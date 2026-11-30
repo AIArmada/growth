@@ -324,6 +324,7 @@ final class ResolveExperimentAssignment
         return $this->currentScopeKey() . '|' . $experimentId;
     }
 
+    /** @return array{Variant, int} */
     private function pickVariant(Experiment $experiment, string $subjectKey): array
     {
         $variants = $this->cachedActiveVariants($experiment);

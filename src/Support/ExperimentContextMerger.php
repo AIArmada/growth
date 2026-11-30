@@ -58,15 +58,6 @@ final class ExperimentContextMerger
         return $source->getAttribute($attribute);
     }
 
-    private function stringValue(mixed $value): ?string
-    {
-        if (! is_scalar($value) || $value === '') {
-            return null;
-        }
-
-        return (string) $value;
-    }
-
     /**
      * @return list<array<string, string>>
      */

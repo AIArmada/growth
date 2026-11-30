@@ -827,7 +827,7 @@ final class AggregateExperimentMetrics
 
     private function experimentCurrency(Experiment $experiment): string
     {
-        return (string) ($experiment->trackedProperty?->currency ?? config('signals.defaults.currency', 'MYR'));
+        return (string) ($experiment->trackedProperty->currency ?? config('signals.defaults.currency', 'MYR'));
     }
 
     private function resultsCacheKey(Experiment $experiment): string
