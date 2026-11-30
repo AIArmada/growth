@@ -82,7 +82,7 @@ final class ExperimentAssignmentResolver
             $trackedProperty,
         );
 
-        return $identityQuery
+        return array_values($identityQuery
             ->where(function (Builder $query) use ($anonymousIds, $externalIds): void {
                 if ($externalIds !== []) {
                     $query->whereIn('external_id', $externalIds);
@@ -103,8 +103,7 @@ final class ExperimentAssignmentResolver
             ->pluck('id')
             ->filter(static fn (mixed $value): bool => is_scalar($value))
             ->map(static fn (mixed $value): string => (string) $value)
-            ->values()
-            ->all();
+            ->all());
     }
 
     /**

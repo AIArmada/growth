@@ -104,7 +104,7 @@ final class GrowthServiceProvider extends PackageServiceProvider
         }
 
         /** @var Router $router */
-        $router = $this->app['router'];
+        $router = $this->app->make('router');
         $router->aliasMiddleware('growth.experiment', ResolveExperiment::class);
     }
 
@@ -115,7 +115,7 @@ final class GrowthServiceProvider extends PackageServiceProvider
         }
 
         /** @var BladeCompiler $bladeCompiler */
-        $bladeCompiler = $this->app['blade.compiler'];
+        $bladeCompiler = $this->app->make('blade.compiler');
         $customDirectives = $bladeCompiler->getCustomDirectives();
         $reservedDirectiveNames = ['variant', 'elsevariant', 'endvariant', 'unlessvariant'];
         $conflictingDirectiveNames = array_values(array_intersect(array_keys($customDirectives), $reservedDirectiveNames));

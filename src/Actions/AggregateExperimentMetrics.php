@@ -304,7 +304,7 @@ final class AggregateExperimentMetrics
                 $propertyEvents = $eventsByTrackedProperty->get($trackedPropertyId, collect());
                 $groupedEventsByTrackedProperty[$trackedPropertyId] = $this->metricsCalculator->indexEventsByVariantForExperiments(
                     $propertyEvents,
-                    $experimentIdsByTrackedProperty->get($trackedPropertyId, []),
+                    array_values($experimentIdsByTrackedProperty->get($trackedPropertyId, [])),
                 );
             }
 
@@ -723,6 +723,7 @@ final class AggregateExperimentMetrics
             return null;
         }
 
+        /** @var array{results: array<string, array<string, mixed>>, variant_count: int, assignment_count: int}|null $results */
         $results = $cache[$cacheKey] ?? null;
 
         return is_array($results) ? $results : null;
@@ -749,7 +750,7 @@ final class AggregateExperimentMetrics
      * PostgreSQL needs explicit casts for UNION column typing; SQLite is
      * dynamically typed so a bare NULL is valid.
      *
-     * @return array{uuid: string, timestamptz: string, bigint: string, json: string}
+     * @return array{uuid: literal-string, timestamptz: literal-string, bigint: literal-string, json: literal-string}
      */
     private function unionNullCasts(?string $driver = null): array
     {
@@ -762,7 +763,11 @@ final class AggregateExperimentMetrics
                 'uuid' => 'CAST(NULL AS uuid)',
                 'timestamptz' => 'CAST(NULL AS timestamptz)',
                 'bigint' => 'CAST(NULL AS bigint)',
-                'json' => "CAST(NULL AS {$jsonType})",
+                'json' => match ($jsonType) {
+                    'json' => 'CAST(NULL AS json)',
+                    'jsonb' => 'CAST(NULL AS jsonb)',
+                    default => throw new RuntimeException("Unsupported JSON column type [{$jsonType}] for experiment metric aggregation."),
+                },
             ];
         }
 
@@ -855,6 +860,7 @@ final class AggregateExperimentMetrics
             return null;
         }
 
+        /** @var array{experiment_id: string, currency: string, winner_metric: string, truncated: bool, winner_variant_id: string|null, totals: array{assignments: int, checkout_starts: int, purchases: int, refunds: int, revenue_minor: int, excluded_revenue_minor: int, excluded_events: int}, variants: array<int, array<string, float|int|string|null>>}|null $cachedResults */
         $cachedResults = $cache[$cacheKey] ?? null;
 
         return is_array($cachedResults) ? $cachedResults : null;
