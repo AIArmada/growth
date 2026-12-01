@@ -72,7 +72,7 @@ final class Experiment extends Model implements Auditable
     use HasUuids;
     use LogsCommerceActivity;
 
-    protected static string $ownerScopeConfigKey = 'growth.features.owner';
+    protected static string $ownerScopeConfigKey = 'growth.owner';
 
     /** @var list<string> */
     protected $hidden = [

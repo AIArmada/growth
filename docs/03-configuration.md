@@ -33,12 +33,13 @@ return [
         'max_event_rows' => 50000,
     ],
 
+    'owner' => [
+        'enabled' => env('GROWTH_OWNER_ENABLED'),
+        'include_global' => env('GROWTH_OWNER_INCLUDE_GLOBAL'),
+        'auto_assign_on_create' => env('GROWTH_OWNER_AUTO_ASSIGN_ON_CREATE'),
+    ],
+
     'features' => [
-        'owner' => [
-            'enabled' => false,
-            'include_global' => false,
-            'auto_assign_on_create' => true,
-        ],
         'preset_modules' => [
             'enabled' => true,
         ],
@@ -154,17 +155,15 @@ That makes the slug a stable route-facing identifier without turning it into a s
 
 ## Features
 
-### `features.owner`
+### `owner`
 
 Owner scoping controls for growth models:
 
 ```php
-'features' => [
-    'owner' => [
-        'enabled' => false,
-        'include_global' => false,
-        'auto_assign_on_create' => true,
-    ],
+'owner' => [
+    'enabled' => env('GROWTH_OWNER_ENABLED'),
+    'include_global' => env('GROWTH_OWNER_INCLUDE_GLOBAL'),
+    'auto_assign_on_create' => env('GROWTH_OWNER_AUTO_ASSIGN_ON_CREATE'),
 ],
 ```
 
@@ -172,7 +171,7 @@ Owner scoping controls for growth models:
 - `include_global`: whether readable owner-scoped queries may include global rows
 - `auto_assign_on_create`: automatically stamp the current owner on new rows when owner columns are omitted
 
-When Signals is installed, `growth.features.owner.enabled` and `signals.owner.enabled` must match. Growth fails during package boot if one package is owner-scoped and the other is not; both defaults are `false`.
+When Signals is installed, `growth.owner.enabled` and `signals.owner.enabled` must match. Growth fails during package boot if one package is owner-scoped and the other is not; both defaults are `false`.
 
 ### `features.preset_modules.enabled`
 
@@ -286,12 +285,13 @@ return [
         ],
     ],
 
+    'owner' => [
+        'enabled' => true,
+        'include_global' => false,
+        'auto_assign_on_create' => true,
+    ],
+
     'features' => [
-        'owner' => [
-            'enabled' => true,
-            'include_global' => false,
-            'auto_assign_on_create' => true,
-        ],
         'preset_modules' => [
             'enabled' => true,
         ],

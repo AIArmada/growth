@@ -37,7 +37,7 @@ The `aiarmada/growth` package owns experimentation primitives for the Commerce e
 
 ## Owner scoping and security notes
 
-- Experiments, variants, and assignments support owner scoping, disabled by default (`growth.features.owner.enabled` ships as `false`)
+- Experiments, variants, and assignments support owner scoping, disabled by default (`growth.owner.enabled` ships as `false`)
 - Request-scoped experiment context should remain explicit for jobs, commands, or cross-owner reporting flows
 - Signals enrichment should be treated as contextual analytics metadata, not authorization
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AIArmada\Growth;
 
+use AIArmada\CommerceSupport\Support\OwnerScopeConfigFactory;
 use AIArmada\Growth\Actions\DeletePropertyExperiments;
 use AIArmada\Growth\Actions\ProjectExperimentContextIntoSignalProperties;
 use AIArmada\Growth\Actions\ResolveExperimentPreset;
@@ -87,8 +88,8 @@ final class GrowthServiceProvider extends PackageServiceProvider
             return;
         }
 
-        $growthOwnerEnabled = (bool) config('growth.features.owner.enabled', false);
-        $signalsOwnerEnabled = (bool) config('signals.owner.enabled', false);
+        $growthOwnerEnabled = OwnerScopeConfigFactory::fromConfig('growth.owner')->enabled;
+        $signalsOwnerEnabled = OwnerScopeConfigFactory::fromConfig('signals.owner')->enabled;
 
         if ($growthOwnerEnabled !== $signalsOwnerEnabled) {
             throw new InvalidArgumentException(

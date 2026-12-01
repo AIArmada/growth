@@ -80,12 +80,13 @@ return [
     ],
 
     /* Features / Behavior */
+    'owner' => [
+        'enabled' => env('GROWTH_OWNER_ENABLED'),
+        'include_global' => env('GROWTH_OWNER_INCLUDE_GLOBAL'),
+        'auto_assign_on_create' => env('GROWTH_OWNER_AUTO_ASSIGN_ON_CREATE'),
+    ],
+
     'features' => [
-        'owner' => [
-            'enabled' => false,
-            'include_global' => false,
-            'auto_assign_on_create' => true,
-        ],
         'preset_modules' => [
             'enabled' => true,
         ],
