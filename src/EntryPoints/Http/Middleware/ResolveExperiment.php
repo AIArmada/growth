@@ -44,8 +44,6 @@ final class ResolveExperiment
 
             return $response;
         } catch (AuthorizationException $exception) {
-            // Fail closed deliberately: a cross-scope slug is a misconfiguration
-            // or probe, not a missing experiment, so it must stay loud.
             Log::warning('Growth experiment middleware denied out-of-scope resolution.', [
                 'slug' => $experimentSlug ?? '',
                 'path' => $request->path(),

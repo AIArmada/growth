@@ -5,7 +5,6 @@ declare(strict_types=1);
 $tablePrefix = 'growth_';
 
 return [
-    /* Database */
     'database' => [
         'table_prefix' => $tablePrefix,
         'json_column_type' => env('GROWTH_JSON_COLUMN_TYPE', 'jsonb'),
@@ -16,7 +15,6 @@ return [
         ],
     ],
 
-    /* Defaults */
     'defaults' => [
         'module_type' => 'ab_test',
         'winner_metric' => 'revenue_per_visitor',
@@ -73,13 +71,11 @@ return [
         ],
     ],
 
-    /* Metrics */
     'metrics' => [
         'max_assignment_rows' => 50000,
         'max_event_rows' => 50000,
     ],
 
-    /* Features / Behavior */
     'owner' => [
         'enabled' => env('GROWTH_OWNER_ENABLED'),
         'include_global' => env('GROWTH_OWNER_INCLUDE_GLOBAL'),
@@ -98,7 +94,6 @@ return [
         ],
     ],
 
-    /* Integrations */
     'integrations' => [
         'signals' => [
             'enabled' => true,
@@ -108,7 +103,6 @@ return [
         ],
     ],
 
-    /* HTTP */
     'http' => [
         'experiment_middleware' => [
             'subject_resolver' => null,
