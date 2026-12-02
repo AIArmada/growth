@@ -50,7 +50,9 @@ final readonly class SaveExperiment
                 $record->transitionTo($this->experimentStatus($data['status']));
             }
 
-            $record->saveOrFail();
+            if (! $record->save()) {
+                throw new RuntimeException('Experiment persistence was cancelled.');
+            }
 
             return $record;
         });
@@ -81,7 +83,9 @@ final readonly class SaveExperiment
                 }
             }
 
-            $record->saveOrFail();
+            if (! $record->save()) {
+                throw new RuntimeException('Experiment persistence was cancelled.');
+            }
 
             return $record;
         });
@@ -104,7 +108,9 @@ final readonly class SaveExperiment
             $status = $running ? ExperimentStatus::Active : ExperimentStatus::Paused;
 
             if ($current->status !== $status) {
-                $current->transitionTo($status)->saveOrFail();
+                if (! $current->transitionTo($status)->save()) {
+                    throw new RuntimeException('Experiment persistence was cancelled.');
+                }
             }
 
             return $current->status === ExperimentStatus::Active;

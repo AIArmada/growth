@@ -38,7 +38,9 @@ final readonly class SaveVariant
                 $record->transitionTo($this->variantStatus($data['status']));
             }
 
-            $record->saveOrFail();
+            if (! $record->save()) {
+                throw new RuntimeException('Variant persistence was cancelled.');
+            }
 
             return $record;
         });
@@ -72,7 +74,9 @@ final readonly class SaveVariant
                 }
             }
 
-            $record->saveOrFail();
+            if (! $record->save()) {
+                throw new RuntimeException('Variant persistence was cancelled.');
+            }
 
             return $record;
         });
