@@ -12,8 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create(config('growth.database.tables.experiments', 'growth_experiments'), function (Blueprint $table): void {
-            $jsonColumnType = commerce_json_column_type('growth', 'jsonb');
-
             $table->uuid('id')->primary();
             $table->foreignUuid('tracked_property_id');
             $table->nullableUuidMorphs('owner');
@@ -26,8 +24,8 @@ return new class extends Migration
             $table->string('goal_event_name')->default(config('growth.integrations.signals.purchase_event_name', 'order.paid'));
             $table->string('goal_event_category')->default('conversion');
             $table->string('winner_metric')->default(config('growth.defaults.winner_metric', 'revenue_per_visitor'));
-            $table->{$jsonColumnType}('audience')->nullable();
-            $table->{$jsonColumnType}('settings')->nullable();
+            $table->jsonb('audience')->nullable();
+            $table->jsonb('settings')->nullable();
             $table->timestampTz('started_at')->nullable();
             $table->timestampTz('ended_at')->nullable();
             $table->timestampTz('paused_at')->nullable();

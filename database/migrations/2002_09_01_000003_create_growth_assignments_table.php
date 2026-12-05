@@ -11,8 +11,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create(config('growth.database.tables.assignments', 'growth_assignments'), function (Blueprint $table): void {
-            $jsonColumnType = commerce_json_column_type('growth', 'jsonb');
-
             $table->uuid('id')->primary();
             $table->foreignUuid('experiment_id');
             $table->foreignUuid('variant_id');
@@ -21,7 +19,7 @@ return new class extends Migration
             $table->nullableUuidMorphs('owner');
             $table->string('subject_key');
             $table->unsignedInteger('bucket')->default(0);
-            $table->{$jsonColumnType}('metadata')->nullable();
+            $table->jsonb('metadata')->nullable();
             $table->timestampTz('assigned_at');
             $table->timestampTz('first_exposed_at')->nullable();
             $table->timestampTz('last_seen_at')->nullable();

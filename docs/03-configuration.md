@@ -12,7 +12,6 @@ All package options live in `config/growth.php`.
 return [
     'database' => [
         'table_prefix' => 'growth_',
-        'json_column_type' => env('GROWTH_JSON_COLUMN_TYPE', 'jsonb'),
         'tables' => [
             'experiments' => 'growth_experiments',
             'variants' => 'growth_variants',
@@ -83,13 +82,9 @@ return [
 
 The table prefix used when a table name is not overridden in the `tables` map.
 
-### `database.json_column_type`
+### JSONB columns
 
-Defaults to `jsonb` and is read from `GROWTH_JSON_COLUMN_TYPE`. Migrations do not call
-`config('growth.database.json_column_type')` directly — they call
-`commerce_json_column_type('growth', 'jsonb')`, so `GROWTH_JSON_COLUMN_TYPE` and
-`COMMERCE_JSON_COLUMN_TYPE` take precedence over this key. Change this key only when the
-package config is authoritative (for example in tests that pin the value).
+All database JSON columns use PostgreSQL JSONB.
 
 ### `database.tables`
 
@@ -260,7 +255,6 @@ The built-in resolver does **not** need this key when `session_identifier_source
 return [
     'database' => [
         'table_prefix' => 'growth_',
-        'json_column_type' => 'jsonb',
         'tables' => [
             'experiments' => 'growth_experiments',
             'variants' => 'growth_variants',

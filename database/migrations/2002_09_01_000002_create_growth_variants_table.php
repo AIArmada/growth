@@ -11,8 +11,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create(config('growth.database.tables.variants', 'growth_variants'), function (Blueprint $table): void {
-            $jsonColumnType = commerce_json_column_type('growth', 'jsonb');
-
             $table->uuid('id')->primary();
             $table->foreignUuid('experiment_id');
             $table->nullableUuidMorphs('owner');
@@ -27,7 +25,7 @@ return new class extends Migration
             $table->timestampTz('deactivated_at')->nullable();
             $table->timestampTz('retired_at')->nullable();
             $table->timestampTz('archived_at')->nullable();
-            $table->{$jsonColumnType}('settings')->nullable();
+            $table->jsonb('settings')->nullable();
             $table->timestampsTz();
 
             $table->unique(['experiment_id', 'code']);

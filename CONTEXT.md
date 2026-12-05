@@ -45,7 +45,7 @@ keywords:
 - Actions/Services: `Actions/AggregateExperimentMetrics`, `Actions/BuildExperimentSignalProperties`, `Actions/ProjectExperimentContextIntoSignalProperties`, `Actions/RepairExperimentAssignment`, `Actions/ResolveExperimentAssignment`, `Actions/ResolveExperimentPreset`, `Actions/SaveExperiment`, `Actions/SaveVariant`, `Actions/UpdateGrowthSettings`
 - Queries: `Queries/ScopeSignalQueryToOwner`, `Queries/ExperimentOwnership`, `Queries/ExperimentResolver`, `Queries/ExperimentAssignmentResolver`, `Queries/MetricsCalculator`
 - Runtime: `EntryPoints/Http`, `EntryPoints/Commands`, `EntryPoints/Livewire`, `Support/Context/ExperimentContext`
-- Config `growth.php`: `database`, `table_prefix`, `json_column_type`, `tables`, `experiments`, `variants`, `assignments`, `defaults`, `module_type`, `winner_metric`
+- Config `growth.php`: `database`, `table_prefix`, `tables`, `experiments`, `variants`, `assignments`, `defaults`, `module_type`, `winner_metric`
 
 ## Docs map
 - Start: `01-overview` → `03-configuration` → `04-usage` → `99-troubleshooting`

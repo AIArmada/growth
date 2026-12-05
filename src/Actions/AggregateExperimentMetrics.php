@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace AIArmada\Growth\Actions;
 
-use AIArmada\CommerceSupport\Support\ConnectionDriver;
 use AIArmada\CommerceSupport\Support\OwnerContext;
 use AIArmada\CommerceSupport\Support\OwnerScope;
 use AIArmada\CommerceSupport\Support\OwnerScopeKey;
@@ -27,7 +26,6 @@ use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use RuntimeException;
 use stdClass;
 
 final class AggregateExperimentMetrics
@@ -745,42 +743,16 @@ final class AggregateExperimentMetrics
     }
 
     /**
-     * UNION placeholder expressions per database driver.
-     *
-     * PostgreSQL needs explicit casts for UNION column typing; SQLite is
-     * dynamically typed so a bare NULL is valid.
-     *
      * @return array{uuid: literal-string, timestamptz: literal-string, bigint: literal-string, json: literal-string}
      */
-    private function unionNullCasts(?string $driver = null): array
+    private function unionNullCasts(): array
     {
-        $driver ??= ConnectionDriver::name(DB::connection());
-
-        if ($driver === 'pgsql') {
-            $jsonType = commerce_json_column_type('signals', 'jsonb');
-
-            return [
-                'uuid' => 'CAST(NULL AS uuid)',
-                'timestamptz' => 'CAST(NULL AS timestamptz)',
-                'bigint' => 'CAST(NULL AS bigint)',
-                'json' => match ($jsonType) {
-                    'json' => 'CAST(NULL AS json)',
-                    'jsonb' => 'CAST(NULL AS jsonb)',
-                    default => throw new RuntimeException("Unsupported JSON column type [{$jsonType}] for experiment metric aggregation."),
-                },
-            ];
-        }
-
-        if ($driver === 'sqlite' || $driver === 'sqlsrv') {
-            return [
-                'uuid' => 'NULL',
-                'timestamptz' => 'NULL',
-                'bigint' => 'NULL',
-                'json' => 'NULL',
-            ];
-        }
-
-        throw new RuntimeException("Unsupported database driver [{$driver}] for experiment metric aggregation.");
+        return [
+            'uuid' => 'CAST(NULL AS uuid)',
+            'timestamptz' => 'CAST(NULL AS timestamptz)',
+            'bigint' => 'CAST(NULL AS bigint)',
+            'json' => 'CAST(NULL AS jsonb)',
+        ];
     }
 
     private function resolveExperimentForCurrentScope(Experiment $experiment): Experiment
