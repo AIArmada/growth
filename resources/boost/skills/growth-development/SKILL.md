@@ -11,4 +11,4 @@ Use the `growth.experiment` middleware alias to resolve an experiment. Custom re
 
 ## Verification
 
-From the Commerce monorepo root, run `composer --working-dir=packages/growth arch:check`, the affected Pest tests, PHPStan and Pint. Update callers directly when public APIs move; do not introduce compatibility wrappers.
+From the Commerce monorepo root, run `vendor/bin/dune architecture`, the affected Pest tests, PHPStan and Pint. Update callers directly when public APIs move; do not introduce compatibility wrappers.
