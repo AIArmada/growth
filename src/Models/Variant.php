@@ -137,15 +137,17 @@ final class Variant extends Model implements Auditable
             return $this;
         }
 
-        if (! $this->status instanceof VariantStatus) {
+        $currentStatus = $this->getAttribute('status');
+
+        if (! $currentStatus instanceof VariantStatus) {
             throw new InvalidArgumentException('Variant status must be resolved before transitioning.');
         }
 
-        if ($this->status === $status) {
+        if ($currentStatus === $status) {
             return $this;
         }
 
-        $allowed = match ($this->status) {
+        $allowed = match ($currentStatus) {
             VariantStatus::Archived => [],
             VariantStatus::Retired => [VariantStatus::Archived],
             default => [

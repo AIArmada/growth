@@ -217,24 +217,12 @@ final class Assignment extends Model implements Auditable
 
     private function resolveSignalIdentityForExperiment(Experiment $experiment, string $id, string $message): SignalIdentity
     {
-        $identity = $this->resolveSignalModelForExperiment(SignalIdentity::class, $experiment, $id, $message);
-
-        if (! $identity instanceof SignalIdentity) {
-            throw new InvalidArgumentException($message);
-        }
-
-        return $identity;
+        return $this->resolveSignalModelForExperiment(SignalIdentity::class, $experiment, $id, $message);
     }
 
     private function resolveSignalSessionForExperiment(Experiment $experiment, string $id, string $message): SignalSession
     {
-        $session = $this->resolveSignalModelForExperiment(SignalSession::class, $experiment, $id, $message);
-
-        if (! $session instanceof SignalSession) {
-            throw new InvalidArgumentException($message);
-        }
-
-        return $session;
+        return $this->resolveSignalModelForExperiment(SignalSession::class, $experiment, $id, $message);
     }
 
     /**
@@ -259,6 +247,10 @@ final class Assignment extends Model implements Auditable
         $model = $query->whereKey($id)->first();
 
         if ($model instanceof Model) {
+            if (! $model instanceof $modelClass) {
+                throw new InvalidArgumentException($message);
+            }
+
             return $model;
         }
 
@@ -300,8 +292,12 @@ final class Assignment extends Model implements Auditable
 
     private function trackedPropertyForExperiment(Experiment $experiment): ?TrackedProperty
     {
-        if ($experiment->relationLoaded('trackedProperty') && $experiment->trackedProperty instanceof TrackedProperty) {
-            return $experiment->trackedProperty;
+        if ($experiment->relationLoaded('trackedProperty')) {
+            $loadedProperty = $experiment->getRelation('trackedProperty');
+
+            if ($loadedProperty instanceof TrackedProperty) {
+                return $loadedProperty;
+            }
         }
 
         $trackedProperty = TrackedProperty::query()

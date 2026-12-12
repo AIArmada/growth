@@ -58,7 +58,7 @@ final class BuildExperimentSignalProperties
     }
 
     /**
-     * @param  iterable<Assignment>  $assignments
+     * @param  iterable<mixed>  $assignments
      * @return list<array<string, string>>
      */
     public function contextsForAssignments(iterable $assignments): array
@@ -137,14 +137,10 @@ final class BuildExperimentSignalProperties
 
     private function resolveExperiment(Assignment $assignment): ?Experiment
     {
-        $experiment = null;
+        $experiment = $assignment->relationLoaded('experiment') ? $assignment->getRelation('experiment') : null;
 
-        if (
-            $assignment->relationLoaded('experiment')
-            && $assignment->experiment instanceof Experiment
-            && $this->matchesAssignmentOwner($assignment, $assignment->experiment)
-        ) {
-            $experiment = $assignment->experiment;
+        if ($experiment instanceof Experiment && ! $this->matchesAssignmentOwner($assignment, $experiment)) {
+            $experiment = null;
         }
 
         if (! $experiment instanceof Experiment) {
@@ -166,13 +162,12 @@ final class BuildExperimentSignalProperties
 
     private function resolveVariant(Assignment $assignment): ?Variant
     {
-        if (
-            $assignment->relationLoaded('variant')
-            && $assignment->variant instanceof Variant
-            && $assignment->variant->experiment_id === $assignment->experiment_id
-            && $this->matchesAssignmentOwner($assignment, $assignment->variant)
-        ) {
-            return $assignment->variant;
+        $loadedVariant = $assignment->relationLoaded('variant') ? $assignment->getRelation('variant') : null;
+
+        if ($loadedVariant instanceof Variant
+            && $loadedVariant->experiment_id === $assignment->experiment_id
+            && $this->matchesAssignmentOwner($assignment, $loadedVariant)) {
+            return $loadedVariant;
         }
 
         $variant = $this->queryForAssignmentOwner(Variant::query(), $assignment)

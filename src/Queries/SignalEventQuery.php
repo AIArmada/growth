@@ -25,6 +25,7 @@ final readonly class SignalEventQuery
             return $query;
         }
 
+        /** @var TrackedProperty|null $trackedProperty */
         $trackedProperty = $experiment->trackedProperty;
 
         if (! $trackedProperty instanceof TrackedProperty) {

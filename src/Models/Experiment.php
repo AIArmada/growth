@@ -164,17 +164,19 @@ final class Experiment extends Model implements Auditable
         }
 
         if ($this->exists) {
-            if (! $this->status instanceof ExperimentStatus) {
+            $currentStatus = $this->getAttribute('status');
+
+            if (! $currentStatus instanceof ExperimentStatus) {
                 throw new InvalidArgumentException('Experiment status must be resolved before transitioning.');
             }
 
-            if ($this->status === $status) {
+            if ($currentStatus === $status) {
                 unset($notes);
 
                 return $this;
             }
 
-            $allowed = match ($this->status) {
+            $allowed = match ($currentStatus) {
                 ExperimentStatus::Archived => [],
                 ExperimentStatus::Concluded => [ExperimentStatus::Archived],
                 default => [
@@ -233,11 +235,15 @@ final class Experiment extends Model implements Auditable
     protected static function booted(): void
     {
         static::creating(function (Experiment $experiment): void {
-            if (! is_string($experiment->slug) || $experiment->slug === '') {
+            $slug = $experiment->getAttribute('slug');
+
+            if (! is_string($slug) || $slug === '') {
                 $experiment->slug = Str::slug($experiment->name);
             }
 
-            if (! is_string($experiment->module_type) || $experiment->module_type === '') {
+            $moduleType = $experiment->getAttribute('module_type');
+
+            if (! is_string($moduleType) || $moduleType === '') {
                 $experiment->module_type = (string) config('growth.defaults.module_type', 'ab_test');
             }
 
@@ -252,19 +258,25 @@ final class Experiment extends Model implements Auditable
                 }
             }
 
-            if (! is_string($experiment->goal_event_name) || $experiment->goal_event_name === '') {
+            $goalEventName = $experiment->getAttribute('goal_event_name');
+
+            if (! is_string($goalEventName) || $goalEventName === '') {
                 $experiment->goal_event_name = is_array($preset)
                     ? (string) $preset['goal_event_name']
                     : (string) config('growth.integrations.signals.purchase_event_name', 'order.paid');
             }
 
-            if (! is_string($experiment->goal_event_category) || $experiment->goal_event_category === '') {
+            $goalEventCategory = $experiment->getAttribute('goal_event_category');
+
+            if (! is_string($goalEventCategory) || $goalEventCategory === '') {
                 $experiment->goal_event_category = is_array($preset)
                     ? (string) $preset['goal_event_category']
                     : 'conversion';
             }
 
-            if (! is_string($experiment->winner_metric) || $experiment->winner_metric === '') {
+            $winnerMetric = $experiment->getAttribute('winner_metric');
+
+            if (! is_string($winnerMetric) || $winnerMetric === '') {
                 $experiment->winner_metric = is_array($preset)
                     ? (string) $preset['winner_metric']
                     : (string) config('growth.defaults.winner_metric', 'revenue_per_visitor');
@@ -276,7 +288,9 @@ final class Experiment extends Model implements Auditable
         static::saving(function (Experiment $experiment): void {
             static::applySupportedPresetSettings($experiment);
 
-            if ($experiment->tracked_property_id === '' || $experiment->tracked_property_id === null) {
+            $trackedPropertyId = $experiment->getAttribute('tracked_property_id');
+
+            if ($trackedPropertyId === '' || $trackedPropertyId === null) {
                 throw new RuntimeException('tracked_property_id is required for a growth experiment.');
             }
 

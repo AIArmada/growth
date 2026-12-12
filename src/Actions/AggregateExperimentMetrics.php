@@ -284,6 +284,7 @@ final class AggregateExperimentMetrics
 
         foreach ($experiments as $experiment) {
             $experimentId = (string) $experiment->getKey();
+            /** @var TrackedProperty|null $trackedProperty */
             $trackedProperty = $experiment->trackedProperty;
 
             if (! $trackedProperty instanceof TrackedProperty) {
@@ -531,6 +532,7 @@ final class AggregateExperimentMetrics
         $properties = [];
 
         foreach ($experiments as $experiment) {
+            /** @var TrackedProperty|null $trackedProperty */
             $trackedProperty = $experiment->trackedProperty;
 
             if ($trackedProperty instanceof TrackedProperty) {
@@ -638,6 +640,7 @@ final class AggregateExperimentMetrics
                     throw new AuthorizationException($message);
                 }
 
+                /** @var TrackedProperty|null $trackedProperty */
                 $trackedProperty = $experiment->trackedProperty;
 
                 if (! $trackedProperty instanceof TrackedProperty
@@ -657,6 +660,7 @@ final class AggregateExperimentMetrics
         OwnerContext::assertResolvedOrExplicitGlobal($owner, $message);
 
         foreach ($experiments as $experiment) {
+            /** @var TrackedProperty|null $trackedProperty */
             $trackedProperty = $experiment->trackedProperty;
 
             if (! $trackedProperty instanceof TrackedProperty

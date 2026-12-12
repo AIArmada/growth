@@ -44,7 +44,7 @@ final class ExperimentContextManager implements BrowserPagePropertyContributor
         $assignment->setRelation('experiment', $experiment);
         $assignment->loadMissing('variant');
 
-        $variant = $assignment->variant;
+        $variant = $assignment->getRelationValue('variant');
 
         if (! $variant instanceof Variant) {
             throw new RuntimeException('Experiment assignment variant could not be resolved for request context storage.');
@@ -130,7 +130,7 @@ final class ExperimentContextManager implements BrowserPagePropertyContributor
         try {
             $request = app('request');
 
-            return $request instanceof Request ? $request : null;
+            return $request;
         } catch (Throwable) {
             return null;
         }

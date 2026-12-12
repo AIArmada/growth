@@ -366,8 +366,8 @@ final class ResolveExperimentAssignment
         /** @var Assignment|null $assignment */
         $assignment = $matchingAssignments
             ->sort(function (Assignment $left, Assignment $right): int {
-                $leftAssignedAt = $left->assigned_at?->getTimestamp() ?? PHP_INT_MAX;
-                $rightAssignedAt = $right->assigned_at?->getTimestamp() ?? PHP_INT_MAX;
+                $leftAssignedAt = $left->assigned_at->getTimestamp();
+                $rightAssignedAt = $right->assigned_at->getTimestamp();
 
                 return $leftAssignedAt <=> $rightAssignedAt ?: strcmp((string) $left->getKey(), (string) $right->getKey());
             })
@@ -542,34 +542,22 @@ final class ResolveExperimentAssignment
 
     private function resolveSignalIdentityForExperiment(Experiment $experiment, string $id, string $message): SignalIdentity
     {
-        $identity = $this->resolveSignalModelForExperiment(
+        return $this->resolveSignalModelForExperiment(
             SignalIdentity::class,
             $experiment,
             $id,
             $message,
         );
-
-        if (! $identity instanceof SignalIdentity) {
-            throw new InvalidArgumentException($message);
-        }
-
-        return $identity;
     }
 
     private function resolveSignalSessionForExperiment(Experiment $experiment, string $id, string $message): SignalSession
     {
-        $session = $this->resolveSignalModelForExperiment(
+        return $this->resolveSignalModelForExperiment(
             SignalSession::class,
             $experiment,
             $id,
             $message,
         );
-
-        if (! $session instanceof SignalSession) {
-            throw new InvalidArgumentException($message);
-        }
-
-        return $session;
     }
 
     /**
@@ -594,6 +582,10 @@ final class ResolveExperimentAssignment
         $model = $query->whereKey($id)->first();
 
         if ($model instanceof Model) {
+            if (! $model instanceof $modelClass) {
+                throw new InvalidArgumentException($message);
+            }
+
             return $model;
         }
 
@@ -635,8 +627,12 @@ final class ResolveExperimentAssignment
 
     private function trackedPropertyForExperiment(Experiment $experiment): ?TrackedProperty
     {
-        if ($experiment->relationLoaded('trackedProperty') && $experiment->trackedProperty instanceof TrackedProperty) {
-            return $experiment->trackedProperty;
+        if ($experiment->relationLoaded('trackedProperty')) {
+            $loadedProperty = $experiment->getRelation('trackedProperty');
+
+            if ($loadedProperty instanceof TrackedProperty) {
+                return $loadedProperty;
+            }
         }
 
         $trackedProperty = TrackedProperty::query()
