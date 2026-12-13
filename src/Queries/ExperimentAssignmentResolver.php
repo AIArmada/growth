@@ -93,12 +93,12 @@ final class ExperimentAssignmentResolver
                 }
 
                 if ($externalIds !== []) {
-                    $query->orWhereIn('anonymous_id', $anonymousIds);
+                    $query->orWhere(fn (Builder $matching) => $matching->matchingAnonymousIds($anonymousIds));
 
                     return;
                 }
 
-                $query->whereIn('anonymous_id', $anonymousIds);
+                $query->matchingAnonymousIds($anonymousIds);
             })
             ->pluck('id')
             ->filter(static fn (mixed $value): bool => is_scalar($value))

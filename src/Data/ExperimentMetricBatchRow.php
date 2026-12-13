@@ -18,6 +18,7 @@ final readonly class ExperimentMetricBatchRow
         public ?string $eventName,
         public ?string $eventCategory,
         public ?int $revenueMinor,
+        public ?int $refundedMinor,
         public ?string $currency,
         public mixed $properties,
         public ?string $code,

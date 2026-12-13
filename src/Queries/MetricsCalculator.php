@@ -167,7 +167,7 @@ final class MetricsCalculator
             ->sum(fn (array $payload): int => (int) $payload['event']->revenue_minor);
         $refundRevenue = (int) $refundEvents
             ->filter(fn (array $payload): bool => $this->eventMatchesCurrency($payload['event'], $experimentCurrency))
-            ->sum(fn (array $payload): int => (int) $payload['event']->revenue_minor);
+            ->sum(fn (array $payload): int => (int) $payload['event']->refunded_minor);
         $excludedPurchaseEvents = $purchaseEvents
             ->reject(fn (array $payload): bool => $this->eventMatchesCurrency($payload['event'], $experimentCurrency))
             ->values();
@@ -175,7 +175,7 @@ final class MetricsCalculator
             ->reject(fn (array $payload): bool => $this->eventMatchesCurrency($payload['event'], $experimentCurrency))
             ->values();
         $excludedRevenueMinor = (int) $excludedPurchaseEvents->sum(fn (array $payload): int => (int) $payload['event']->revenue_minor)
-            - (int) $excludedRefundEvents->sum(fn (array $payload): int => (int) $payload['event']->revenue_minor);
+            - (int) $excludedRefundEvents->sum(fn (array $payload): int => (int) $payload['event']->refunded_minor);
         $assignmentCount = $variantAssignments->count();
         $convertingAssignments = $purchaseEvents
             ->map(function (array $payload): ?string {

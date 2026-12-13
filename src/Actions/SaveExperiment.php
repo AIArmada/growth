@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AIArmada\Growth\Actions;
 
 use AIArmada\Growth\Enums\ExperimentStatus;
+use AIArmada\Growth\Events\ExperimentCreated;
 use AIArmada\Growth\Models\Experiment;
 use AIArmada\Growth\Queries\ExperimentOwnership;
 use AIArmada\Signals\Features\Ingestion\Models\TrackedProperty;
@@ -55,6 +56,8 @@ final readonly class SaveExperiment
             if (! $record->save()) {
                 throw new RuntimeException('Experiment persistence was cancelled.');
             }
+
+            event(new ExperimentCreated((string) $record->getKey(), (string) $property->getKey(), $property->owner_type, $property->owner_id, now()->toImmutable()));
 
             return $record;
         });

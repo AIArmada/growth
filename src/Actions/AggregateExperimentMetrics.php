@@ -131,7 +131,7 @@ final class AggregateExperimentMetrics
             ->orderBy('occurred_at')
             ->orderBy('id')
             ->limit($cap + 1)
-            ->get(['id', 'tracked_property_id', 'occurred_at', 'event_name', 'event_category', 'revenue_minor', 'currency', 'properties']);
+            ->get(['id', 'tracked_property_id', 'occurred_at', 'event_name', 'event_category', 'revenue_minor', 'refunded_minor', 'currency', 'properties']);
 
         $truncated = $rows->count() > $cap;
 
@@ -249,6 +249,7 @@ final class AggregateExperimentMetrics
                 'event_name' => $row->eventName,
                 'event_category' => $row->eventCategory,
                 'revenue_minor' => $row->revenueMinor,
+                'refunded_minor' => $row->refundedMinor,
                 'currency' => $row->currency,
                 'properties' => $row->properties,
             ]));
@@ -378,6 +379,7 @@ final class AggregateExperimentMetrics
                 DB::raw('NULL AS event_name'),
                 DB::raw('NULL AS event_category'),
                 DB::raw("{$casts['bigint']} AS revenue_minor"),
+                DB::raw("{$casts['bigint']} AS refunded_minor"),
                 DB::raw('NULL AS currency'),
                 DB::raw("{$casts['json']} AS properties"),
                 $variantTable . '.code',
@@ -411,6 +413,7 @@ final class AggregateExperimentMetrics
                 DB::raw('NULL AS event_name'),
                 DB::raw('NULL AS event_category'),
                 DB::raw("{$casts['bigint']} AS revenue_minor"),
+                DB::raw("{$casts['bigint']} AS refunded_minor"),
                 DB::raw('NULL AS currency'),
                 DB::raw("{$casts['json']} AS properties"),
                 DB::raw('NULL AS code'),
@@ -436,6 +439,7 @@ final class AggregateExperimentMetrics
             eventName: $row->event_name === null ? null : (string) $row->event_name,
             eventCategory: $row->event_category === null ? null : (string) $row->event_category,
             revenueMinor: $row->revenue_minor === null ? null : (int) $row->revenue_minor,
+            refundedMinor: $row->refunded_minor === null ? null : (int) $row->refunded_minor,
             currency: $row->currency === null ? null : (string) $row->currency,
             properties: $row->properties,
             code: $row->code === null ? null : (string) $row->code,
@@ -477,6 +481,7 @@ final class AggregateExperimentMetrics
                 $eventTable . '.event_name',
                 $eventTable . '.event_category',
                 $eventTable . '.revenue_minor',
+                $eventTable . '.refunded_minor',
                 $eventTable . '.currency',
                 $eventTable . '.properties',
                 DB::raw('NULL AS code'),
